@@ -20,7 +20,7 @@ export function FaqSection() {
           <span className="label-eyebrow">FAQ</span>
           <h2 className="h2-section">Common Questions</h2>
           <p className="section-subtitle">
-            Practical answers about hiring an ML partner, chatbots, data quality, security, and model performance.
+            Practical answers on industrial and software projects, timelines, pricing, data, security, and how we start.
           </p>
         </motion.div>
 

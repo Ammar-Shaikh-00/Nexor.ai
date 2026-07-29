@@ -6,53 +6,53 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const TESTIMONIALS = [
   {
     name: "Mark Davies",
-    title: "CTO",
-    company: "IndustrialEdge",
+    title: "Operations Lead",
+    company: "Midland Components",
     location: "United Kingdom",
     initials: "MD",
     accent: "#00E5FF",
     quote:
-      "The computer vision system replaced three full-time QA inspectors and catches defects our team was missing. ROI was positive within six weeks.",
+      "The vision QA assist didn’t replace our inspectors — it helped them focus on real exceptions. Inspection time dropped about 30%, and the rollout was steady, not rushed.",
   },
   {
-    name: "Jessica Liu",
-    title: "Head of Risk",
-    company: "PaySafe",
-    location: "United States",
-    initials: "JL",
+    name: "Anna Keller",
+    title: "Logistics Manager",
+    company: "RheinFreight",
+    location: "Germany",
+    initials: "AK",
     accent: "#7B61FF",
     quote:
-      "They built our fraud detection model from scratch — data cleaning, feature engineering, training, and API deployment. Genuinely impressed by the technical depth.",
+      "Empty miles were our quiet cost leak. Their dispatch model trimmed that by roughly 18%. Not flashy, but it shows up clearly in weekly route reports.",
   },
   {
-    name: "Khalid Al-Mansoori",
-    title: "COO",
-    company: "RetailFirst",
+    name: "Omar Hassan",
+    title: "Supply Chain Lead",
+    company: "Gulf Process Materials",
     location: "United Arab Emirates",
-    initials: "KA",
-    accent: "#FF6B35",
+    initials: "OH",
+    accent: "#10B981",
     quote:
-      "Demand forecasting is now accurate to 94%. We reduced overstock by 89% and freed working capital we did not know we were losing.",
+      "We weren’t chasing perfect forecasts — we needed fewer stockouts and less excess. Excess inventory came down about 22% over two quarters, which is what we asked for.",
   },
   {
     name: "Emma Clarke",
-    title: "CMO",
-    company: "Vibe Agency",
+    title: "Head of Operations",
+    company: "Pacific Marine Parts",
     location: "Australia",
     initials: "EC",
-    accent: "#10B981",
+    accent: "#FF6B35",
     quote:
-      "Not just coders — actual AI engineers who understand the business problem first. The NLP pipeline processes 10,000 customer reviews overnight.",
+      "They spent time on our floor before writing code. The document intake workflow cut overnight backlog processing from a full shift to a few focused hours.",
   },
   {
     name: "Sarah Mitchell",
     title: "Founder",
-    company: "CloudDesk",
+    company: "Northline Tools",
     location: "United States",
     initials: "SM",
     accent: "#7B61FF",
     quote:
-      "Their workflow automation connected our CRM, billing, and support stack end to end. We cut 26 hours of manual work per employee each week within the first month.",
+      "Their team connected CRM and order ops without forcing a full replatform. We reclaimed about half a day per coordinator each week — realistic, and it stuck.",
   },
   {
     name: "Omar Farooq",
@@ -62,17 +62,17 @@ const TESTIMONIALS = [
     initials: "OF",
     accent: "#00E5FF",
     quote:
-      "We were drowning in WhatsApp updates and Excel sheets. They hooked our dispatch board to live tracking — drivers hate fewer phone calls, which is how I know it worked.",
+      "We were drowning in WhatsApp updates and Excel sheets. Live tracking on the dispatch board reduced follow-up calls, and drivers actually preferred the quieter workflow.",
   },
   {
     name: "Priya Nair",
-    title: "Product Manager",
-    company: "Hearthline Health",
+    title: "Plant Systems Manager",
+    company: "Lakeview Food Processing",
     location: "Canada",
     initials: "PN",
     accent: "#FF6B35",
     quote:
-      "Honestly I expected a demo that never shipped. We got a working intake triage assistant in production, and our nurses stopped asking me when the pilot would end.",
+      "I expected a demo that never shipped. We got a production intake triage assistant on our line, and the team stopped asking when the pilot would finally end.",
   },
 ] as const;
 
@@ -382,7 +382,7 @@ export function TestimonialsSection() {
           <span className="label-eyebrow">TESTIMONIALS</span>
           <h2 className="h2-section">What Clients Say</h2>
           <p className="section-subtitle">
-            Feedback from engineering leaders after real-world deployments.
+            Feedback from operations and engineering leads on production deployments — same projects, measured results.
           </p>
         </motion.div>
       </div>

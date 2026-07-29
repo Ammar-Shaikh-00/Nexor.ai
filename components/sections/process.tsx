@@ -7,22 +7,22 @@ const STEPS = [
   {
     n: "01",
     title: "Discovery",
-    desc: "Free 30-min call. We map your data, goals, and technical constraints.",
+    desc: "Free 30-min call. We map your data, goals, risks, and technical constraints.",
   },
   {
     n: "02",
     title: "Blueprint",
-    desc: "Architecture plan with tools, models, timeline, and fixed scope.",
+    desc: "Architecture plan with tools, models, milestones, and a clear fixed scope.",
   },
   {
     n: "03",
     title: "Build & Test",
-    desc: "Engineering, training, and validation until quality gates pass.",
+    desc: "Iterative engineering, training, and validation until quality gates pass.",
   },
   {
     n: "04",
     title: "Deploy & Monitor",
-    desc: "Production rollout with monitoring, docs, and team handoff.",
+    desc: "Production rollout with monitoring, documentation, and team handoff.",
   },
 ] as const;
 
@@ -51,9 +51,9 @@ export function ProcessSection() {
           className="section-header section-header--center"
         >
           <span className="label-eyebrow">How We Work</span>
-          <h2 className="h2-section">From Discovery to Deployed in 5 Days</h2>
+          <h2 className="h2-section">From Discovery to Production in Weeks</h2>
           <p className="section-subtitle">
-            A lean engineering workflow from technical discovery to production deployment.
+            A clear engineering workflow — scoped carefully, built with quality gates, and shipped for real production use.
           </p>
         </motion.div>
 

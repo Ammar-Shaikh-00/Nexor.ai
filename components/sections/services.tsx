@@ -108,7 +108,7 @@ const SERVICES = [
     description:
       "Custom training, fine-tuning, and deployment of classification, regression, and deep learning models.",
     roiColor: "#10B981",
-    roiText: "99%+ accuracy on production models",
+    roiText: "Models tuned to your real business KPIs",
   },
   {
     id: "svc-b",

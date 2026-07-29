@@ -10,13 +10,14 @@ const ACCENT_VIOLET = new THREE.Color(0x7b61ff);
 const BG_COLOR = new THREE.Color(0x05070f);
 
 function getSceneLayout(width: number) {
+  // Slightly larger globe so it reads wider in the panel
   if (width < 768) {
-    return { camZ: 6.4, scale: 1.42, groupX: 0, groupY: 0.2, fov: 58, particleSize: 0.055 };
+    return { camZ: 6.5, scale: 1.05, groupX: 0, groupY: 0, fov: 48, particleSize: 0.044 };
   }
   if (width < 1024) {
-    return { camZ: 5.5, scale: 1.58, groupX: 0.85, groupY: 0, fov: 57, particleSize: 0.062 };
+    return { camZ: 5.9, scale: 1.18, groupX: 0, groupY: 0, fov: 47, particleSize: 0.05 };
   }
-  return { camZ: 4.85, scale: 1.75, groupX: 1.35, groupY: -0.15, fov: 56, particleSize: 0.072 };
+  return { camZ: 5.5, scale: 1.28, groupX: 0, groupY: 0, fov: 45, particleSize: 0.056 };
 }
 
 function applySceneLayout(
@@ -395,7 +396,7 @@ export default function SplineHero() {
       ref={mountRef}
       className="hero-scene"
       aria-hidden
-      style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none", overflow: "hidden" }}
+      style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none", overflow: "hidden", background: "transparent" }}
     />
   );
 }

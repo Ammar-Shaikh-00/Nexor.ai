@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "@/components/logo";
+import { trackCtaClick } from "@/lib/analytics";
 
 const LINKS = [
   { href: "/#services", label: "Services" },
@@ -15,15 +16,7 @@ const LINKS = [
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY >= 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -38,54 +31,70 @@ export function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 left-0 right-0 z-50 h-16"
-        style={{
-          background: scrolled ? "rgba(5,7,15,0.88)" : "transparent",
-          backdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "1px solid transparent",
-          transition: "background 220ms ease, border-color 220ms ease",
-        }}
+        className="pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-2.5 sm:px-4 sm:pt-3 md:px-6"
       >
-        <div className="container-x flex h-full items-center justify-between">
-          <Logo size="sm" className="md:hidden" />
-          <Logo size="md" className="hidden md:inline-flex" />
+        <div
+          className="pointer-events-auto mx-auto grid h-16 w-full max-w-[920px] grid-cols-[1fr_auto] items-center gap-3 rounded-full border px-4 sm:h-[66px] sm:px-5 md:max-w-[960px] md:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-7 xl:px-8"
+          style={{
+            background: "rgba(12, 16, 28, 0.45)",
+            borderColor: "rgba(255, 255, 255, 0.14)",
+            backdropFilter: "blur(22px) saturate(180%)",
+            WebkitBackdropFilter: "blur(22px) saturate(180%)",
+            boxShadow:
+              "0 10px 36px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 229, 255, 0.06), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(255,255,255,0.04)",
+          }}
+        >
+          {/* Left — logo */}
+          <div className="flex min-w-0 items-center justify-start">
+            <Logo size="sm" className="md:hidden" />
+            <Logo size="md" className="hidden md:inline-flex" />
+          </div>
 
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
+          {/* Center — nav links (true center on lg+) */}
+          <nav className="hidden items-center justify-center gap-7 lg:flex xl:gap-9">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-[14px] font-medium text-text-secondary transition-colors duration-150 hover:text-text-primary xl:text-[15px]"
+                className="whitespace-nowrap text-[14px] font-medium text-[#A8B2C4] transition-colors duration-150 hover:text-white xl:text-[15px]"
               >
                 {l.label}
               </Link>
             ))}
           </nav>
 
-          <Link
-            href="/#contact"
-            className="hidden md:inline-flex items-center rounded-lg border border-[rgba(255,255,255,0.15)] px-4 py-2 text-[14px] font-semibold text-text-primary transition-all duration-200 hover:border-accent-cyan hover:text-accent-cyan hover:bg-[rgba(0,229,255,0.05)] lg:px-5 lg:py-2.5 lg:text-[15px]"
-          >
-            Get Free Audit
-          </Link>
+          {/* Right — CTA + mobile menu */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3">
+            <Link
+              href="/#contact"
+              onClick={() => trackCtaClick("nav_get_free_audit")}
+              className="hidden items-center rounded-full border px-5 py-2 text-[13px] font-semibold transition-all duration-200 hover:bg-[rgba(0,229,255,0.08)] sm:inline-flex md:px-6 md:py-2.5 md:text-[14px]"
+              style={{
+                borderColor: "#00E5FF",
+                color: "#00E5FF",
+                background: "transparent",
+              }}
+            >
+              Get Free Audit
+            </Link>
 
-          <button
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            data-hover
-            className="lg:hidden flex h-10 w-10 flex-col items-center justify-center gap-[5px]"
-          >
-            <span
-              className="block h-[2px] w-[18px] bg-text-primary transition-transform duration-300"
-              style={{ transform: open ? "rotate(45deg) translate(4px,4px)" : "none" }}
-            />
-            <span
-              className="block h-[2px] w-[18px] bg-text-primary transition-transform duration-300"
-              style={{ transform: open ? "rotate(-45deg) translate(4px,-4px)" : "none" }}
-            />
-          </button>
+            <button
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              data-hover
+              className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden"
+            >
+              <span
+                className="block h-[2px] w-[18px] bg-text-primary transition-transform duration-300"
+                style={{ transform: open ? "rotate(45deg) translate(4px,4px)" : "none" }}
+              />
+              <span
+                className="block h-[2px] w-[18px] bg-text-primary transition-transform duration-300"
+                style={{ transform: open ? "rotate(-45deg) translate(4px,-4px)" : "none" }}
+              />
+            </button>
+          </div>
         </div>
       </motion.header>
 
@@ -103,7 +112,7 @@ export function Navbar() {
               WebkitBackdropFilter: "blur(20px)",
             }}
           >
-            <nav className="flex h-full flex-col items-center justify-center gap-6">
+            <nav className="flex h-full flex-col items-center justify-center gap-6 pt-16">
               {LINKS.map((l, i) => (
                 <motion.div
                   key={l.href}
@@ -128,8 +137,16 @@ export function Navbar() {
               >
                 <Link
                   href="/#contact"
-                  onClick={() => setOpen(false)}
-                  className="btn-primary"
+                  onClick={() => {
+                    trackCtaClick("nav_mobile_get_free_audit");
+                    setOpen(false);
+                  }}
+                  className="inline-flex items-center rounded-full border px-5 py-2.5 text-[15px] font-semibold transition-all duration-200 hover:bg-[rgba(0,229,255,0.08)]"
+                  style={{
+                    borderColor: "#00E5FF",
+                    color: "#00E5FF",
+                    background: "transparent",
+                  }}
                 >
                   Get Free Audit
                 </Link>

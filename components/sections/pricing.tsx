@@ -10,6 +10,8 @@ type Plan = {
   name: string;
   blurb: string;
   prices: Record<Mode, string>;
+  /** Show a small "From" label above the amount when true for that mode */
+  from: Record<Mode, boolean>;
   units: Record<Mode, string>;
   features: { label: string; included: boolean }[];
   cta: string;
@@ -19,52 +21,56 @@ type Plan = {
 const PLANS: Plan[] = [
   {
     name: "Starter",
-    blurb: "Small automations, single ML models, and quick data analyses.",
-    prices: { project: "$499", monthly: "$499" },
-    units: { project: "per project", monthly: "per project" },
+    blurb: "A scoped pilot for one clear use case — discovery, build, and a production-ready handoff.",
+    prices: { project: "$4,500", monthly: "$3,500" },
+    from: { project: true, monthly: true },
+    units: { project: "per project", monthly: "per month" },
     features: [
-      { label: "1 ML model or automation pipeline", included: true },
-      { label: "Data cleaning and preprocessing", included: true },
-      { label: "Model training and validation report", included: true },
-      { label: "API endpoint (FastAPI)", included: true },
+      { label: "1 scoped ML model or automation use case", included: true },
+      { label: "Discovery workshop and written scope", included: true },
+      { label: "Data cleaning, training, and validation report", included: true },
+      { label: "API handoff (typically FastAPI)", included: true },
+      { label: "Typical delivery: 4–8 weeks", included: true },
       { label: "2 weeks of post-launch support", included: true },
-      { label: "Dashboard or frontend", included: false },
-      { label: "Ongoing monitoring", included: false },
+      { label: "Custom dashboard or multi-system rollout", included: false },
+      { label: "Ongoing monitoring retainer", included: false },
     ],
     cta: "Start a Project",
   },
   {
     name: "Growth",
-    blurb: "For teams that need continuous AI development and delivery.",
-    prices: { project: "$4,999", monthly: "$1,499" },
+    blurb: "For teams shipping AI into operations with ongoing delivery capacity and clear milestones.",
+    prices: { project: "$12,000", monthly: "$7,500" },
+    from: { project: true, monthly: true },
     units: { project: "per project", monthly: "per month" },
     featured: true,
     features: [
-      { label: "Up to 3 concurrent projects per month", included: true },
-      { label: "ML models and data pipelines", included: true },
-      { label: "Real-time dashboard (React + Supabase)", included: true },
-      { label: "API and frontend development", included: true },
-      { label: "Weekly progress reports", included: true },
-      { label: "Priority Slack support (4hr response)", included: true },
-      { label: "Monthly model performance review", included: true },
-      { label: "30-day results guarantee", included: true },
+      { label: "1–2 active workstreams with fixed milestones", included: true },
+      { label: "ML models, data pipelines, and integrations", included: true },
+      { label: "Optional ops dashboard (React + backend)", included: true },
+      { label: "API and application development as needed", included: true },
+      { label: "Weekly progress reviews", included: true },
+      { label: "Shared Slack channel (1 business-day response)", included: true },
+      { label: "Monthly performance and roadmap review", included: true },
+      { label: "Typical project span: 8–14 weeks", included: true },
     ],
     cta: "Get Started",
   },
   {
     name: "Enterprise",
-    blurb: "Large-scale AI transformation with a dedicated engineering team.",
+    blurb: "Dedicated capacity for multi-system AI programs, MLOps, and longer-term partnerships.",
     prices: { project: "Custom", monthly: "Custom" },
+    from: { project: false, monthly: false },
     units: { project: "", monthly: "" },
     features: [
-      { label: "Unlimited projects", included: true },
-      { label: "Dedicated AI engineer (40 hrs/week)", included: true },
-      { label: "Custom model fine-tuning and MLOps", included: true },
-      { label: "Full-stack AI system integration", included: true },
-      { label: "Data warehouse architecture", included: true },
-      { label: "SLA: 99.9% uptime guarantee", included: true },
-      { label: "24/7 support and emergency hotline", included: true },
-      { label: "Quarterly AI strategy review", included: true },
+      { label: "Scoped program across multiple workstreams", included: true },
+      { label: "Dedicated engineering capacity (agreed hours/week)", included: true },
+      { label: "Custom models, fine-tuning, and MLOps", included: true },
+      { label: "Full-stack system integration", included: true },
+      { label: "Data platform and architecture support", included: true },
+      { label: "Agreed SLA for uptime and response times", included: true },
+      { label: "Business-hours support with optional on-call", included: true },
+      { label: "Quarterly AI roadmap and strategy review", included: true },
     ],
     cta: "Book a Call",
   },
@@ -150,15 +156,19 @@ function PricingCard({ plan, mode, index }: { plan: Plan; mode: Mode; index: num
       </div>
 
       <div className="mb-6 border-b border-white/[0.06] pb-6">
-        <div className="flex items-end gap-2">
-          <span
-            className="font-display text-[clamp(36px,4vw,44px)] font-bold leading-none tracking-[-1px] text-[var(--text-primary)]"
-            style={{ fontStyle: "normal" }}
-          >
+        {plan.from[mode] && (
+          <p className="mb-1.5 text-[13px] font-medium tracking-[0.02em] text-[var(--text-secondary)]">
+            From
+          </p>
+        )}
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="font-display text-[40px] font-bold leading-none tracking-[-0.03em] text-[var(--text-primary)] md:text-[44px]">
             {plan.prices[mode]}
           </span>
           {plan.units[mode] && (
-            <span className="pb-1 text-sm text-[var(--text-secondary)]">/ {plan.units[mode]}</span>
+            <span className="text-[14px] leading-none whitespace-nowrap text-[var(--text-secondary)]">
+              / {plan.units[mode]}
+            </span>
           )}
         </div>
       </div>
@@ -231,9 +241,9 @@ export function PricingSection() {
           className="section-header section-header--center"
         >
           <span className="label-eyebrow">PRICING</span>
-          <h2 className="h2-section">Transparent Pricing. Real ROI.</h2>
+          <h2 className="h2-section">Clear Pricing. Scoped Delivery.</h2>
           <p className="section-subtitle">
-            No retainers disguising inactivity. Pay per project or monthly.
+            Starting ranges for real engineering work — final quotes follow discovery, data readiness, and scope.
           </p>
         </motion.div>
 

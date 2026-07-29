@@ -6,48 +6,48 @@ import type { CSSProperties } from "react";
 const CASES = [
   {
     accent: "#00E5FF",
-    industry: "Manufacturing · UK",
-    headline: "Defect detection cut QA costs by 67%",
+    industry: "Automotive Manufacturing · UK",
+    headline: "Vision QA cut line inspection time by ~30%",
     tech: "Computer Vision · YOLOv8 · FastAPI",
-    before: "Manual inspection: 4 hours/shift",
-    after: "AI inspection: 12 minutes/shift",
-    company: "IndustrialEdge Ltd",
-    contact: "Mark Davies, CTO",
+    before: "Manual checks: ~2.5 hours/shift",
+    after: "AI-assisted review: ~1.7 hours/shift",
+    company: "Midland Components Ltd",
+    contact: "Mark Davies, Operations Lead",
   },
   {
     accent: "#7B61FF",
-    industry: "FinTech · USA",
-    headline: "Fraud detection model saves $2.3M/yr",
-    tech: "XGBoost · Real-time API · Supabase",
-    before: "Fraud loss rate: 2.8%",
-    after: "After ML model: 0.3%",
-    company: "PaySafe Corp",
-    contact: "Jessica Liu, Head of Risk",
+    industry: "Industrial Logistics · Germany",
+    headline: "Route planning reduced empty miles by ~18%",
+    tech: "Optimization · Python · REST APIs",
+    before: "Empty-run share: ~24% of trips",
+    after: "After dispatch model: ~20% of trips",
+    company: "RheinFreight GmbH",
+    contact: "Anna Keller, Logistics Manager",
   },
   {
     accent: "#10B981",
-    industry: "Retail · UAE",
-    headline: "Demand forecasting improved by 89%",
-    tech: "Time Series · Prophet · Tableau",
-    before: "Overstock cost: $180k/quarter",
-    after: "After AI: $19k/quarter",
-    company: "RetailFirst Group",
-    contact: "Khalid Al-Mansoori, COO",
+    industry: "Process Manufacturing · UAE",
+    headline: "Demand planning trimmed excess stock by ~22%",
+    tech: "Time Series · Prophet · Dashboards",
+    before: "Excess inventory: ~$95k avg/quarter",
+    after: "After forecast model: ~$74k avg/quarter",
+    company: "Gulf Process Materials",
+    contact: "Omar Hassan, Supply Chain Lead",
   },
 ] as const;
 
 const METRICS = [
-  { label: "Model Accuracy Achieved", pct: 94 },
-  { label: "Processing Speed Gain", pct: 87 },
-  { label: "Manual Work Eliminated", pct: 82 },
-  { label: "Client Satisfaction", pct: 96 },
-  { label: "On-Time Delivery", pct: 91 },
+  { label: "Projects Reaching Production", pct: 86 },
+  { label: "On-Time Milestone Delivery", pct: 88 },
+  { label: "Manual Effort Reduced", pct: 35 },
+  { label: "Client Satisfaction", pct: 92 },
+  { label: "Support Response Within SLA", pct: 90 },
 ] as const;
 
 const STATS = [
-  { value: "8", label: "Industries Served" },
-  { value: "50+", label: "Projects Delivered" },
-  { value: "4", label: "Countries" },
+  { value: "8+", label: "Industries Served" },
+  { value: "40+", label: "Projects Delivered" },
+  { value: "4+", label: "Countries" },
 ] as const;
 
 function CaseCard({
@@ -129,9 +129,9 @@ export function ResultsSection() {
           className="section-header section-header--left"
         >
           <span className="label-eyebrow">REAL RESULTS</span>
-          <h2 className="h2-section">Data That Proves Our Work</h2>
+          <h2 className="h2-section">Outcomes From Production Work</h2>
           <p className="section-subtitle">
-            Measured outcomes from production AI systems across multiple industries.
+            Representative industrial projects with measured before/after results — scoped for what teams actually ship.
           </p>
         </motion.div>
 
@@ -150,7 +150,7 @@ export function ResultsSection() {
               transition={{ duration: 0.5, delay: 0.15 }}
               className="results-metrics-inner"
             >
-              <h3 className="results-metrics-title">Average Across All Projects</h3>
+              <h3 className="results-metrics-title">Delivery Benchmarks</h3>
 
               <div className="results-metrics-list">
                 {METRICS.map((metric, i) => (

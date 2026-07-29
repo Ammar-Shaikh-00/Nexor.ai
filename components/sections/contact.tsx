@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { ContactSchema, type ContactInput } from "@/lib/validations";
 import { CONTACT_EMAIL, CONTACT_MAILTO, SOCIAL_LINKS } from "@/lib/site";
+import { trackContactSubmit } from "@/lib/analytics";
 
 type State = "idle" | "loading" | "success" | "error";
 
@@ -55,6 +56,7 @@ export function ContactSection() {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error("Request failed");
+      trackContactSubmit();
       setState("success");
       reset();
     } catch {

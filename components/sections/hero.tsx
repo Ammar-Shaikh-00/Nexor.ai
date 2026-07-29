@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { HeroNetworkAccents } from "@/components/hero-network-accents";
+import { trackCtaClick } from "@/lib/analytics";
 
 const SplineHero = dynamic(() => import("@/components/spline-hero"), {
   ssr: false,
@@ -18,53 +19,81 @@ const STATS: {
   accent: "cyan" | "violet";
   Icon: () => ReactNode;
 }[] = [
-  { target: 50, suffix: "+", label: "Models Deployed", accent: "violet", Icon: IconCube },
-  { target: 10, suffix: "M+", label: "Data Points Processed", accent: "cyan", Icon: IconDatabase },
-  { target: 99, suffix: "%", label: "Average Accuracy", accent: "violet", Icon: IconTarget },
-  { target: 5, suffix: "d", label: "Average Delivery", accent: "cyan", Icon: IconBolt },
+  { target: 40, suffix: "+", label: "Projects Delivered", accent: "violet", Icon: IconCube },
+  { target: 8, suffix: "+", label: "Industries Served", accent: "cyan", Icon: IconBuilding },
+  { target: 91, suffix: "%", label: "Client Retention", accent: "violet", Icon: IconRetention },
+  { target: 8, suffix: " wk", label: "Typical Delivery", accent: "cyan", Icon: IconBolt },
 ];
+
+const STAT_ICON_CLASS = "h-6 w-6 shrink-0 sm:h-7 sm:w-7 md:h-8 md:w-8";
 
 function IconCube() {
   return (
-    <svg className="h-[22px] w-[22px] sm:h-6 sm:w-6 md:h-7 md:w-7" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className={STAT_ICON_CLASS} viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
-        d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z"
+        d="M12 3.2 19.5 7.4v9.2L12 20.8 4.5 16.6V7.4L12 3.2Z"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.6"
         strokeLinejoin="round"
       />
-      <path d="M12 12 20 7M12 12v9.5M12 12 4 7" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path
+        d="M12 12.2 19.5 7.4M12 12.2v8.6M12 12.2 4.5 7.4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-function IconDatabase() {
+function IconBuilding() {
   return (
-    <svg className="h-[22px] w-[22px] sm:h-6 sm:w-6 md:h-7 md:w-7" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" strokeWidth="1.5" />
+    <svg className={STAT_ICON_CLASS} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M5 20.5V8.2L12 4.2l7 4V20.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M9.5 20.5v-4.8h5v4.8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path
+        d="M9 10h.01M12 10h.01M15 10h.01M9 13.2h.01M12 13.2h.01M15 13.2h.01"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
-function IconTarget() {
+function IconRetention() {
   return (
-    <svg className="h-[22px] w-[22px] sm:h-6 sm:w-6 md:h-7 md:w-7" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+    <svg className={STAT_ICON_CLASS} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="9.2" cy="8.2" r="3.1" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M3.6 19c.7-2.8 2.9-4.3 5.6-4.3 2.7 0 4.9 1.5 5.6 4.3"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="16.6" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M14.8 16.4c1.1-.7 2.4-1 3.7-.8 1.6.3 2.9 1.2 3.5 2.6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 function IconBolt() {
   return (
-    <svg className="h-[22px] w-[22px] sm:h-6 sm:w-6 md:h-7 md:w-7" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className={STAT_ICON_CLASS} viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
-        d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13L13 2Z"
+        d="M13.2 3.2 5.4 13.4h6.2l-1.2 7.4 7.8-10.2h-6.2L13.2 3.2Z"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.6"
         strokeLinejoin="round"
       />
     </svg>
@@ -118,26 +147,25 @@ function HeadlineWords({
 function CountUp({ target, suffix, delayMs }: { target: number; suffix: string; delayMs: number }) {
   const ref = useRef<HTMLSpanElement | null>(null);
   useEffect(() => {
-    let cleanup = () => {};
+    let frame = 0;
     let cancelled = false;
-    const timer = window.setTimeout(async () => {
-      const { default: gsap } = await import("gsap");
+    const timer = window.setTimeout(() => {
       if (cancelled || !ref.current) return;
-      const obj = { v: 0 };
-      const tween = gsap.to(obj, {
-        v: target,
-        duration: 1.4,
-        ease: "power3.out",
-        onUpdate: () => {
-          if (ref.current) ref.current.textContent = Math.round(obj.v).toString() + suffix;
-        },
-      });
-      cleanup = () => tween.kill();
+      const start = performance.now();
+      const duration = 1400;
+      const tick = (now: number) => {
+        if (cancelled || !ref.current) return;
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        ref.current.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (t < 1) frame = window.requestAnimationFrame(tick);
+      };
+      frame = window.requestAnimationFrame(tick);
     }, delayMs);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      cleanup();
+      window.cancelAnimationFrame(frame);
     };
   }, [target, suffix, delayMs]);
   return <span ref={ref}>0{suffix}</span>;
@@ -154,11 +182,9 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setShowSpline(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    // Defer WebGL until after first paint; show on all breakpoints inside the panel
+    const id = window.requestAnimationFrame(() => setShowSpline(true));
+    return () => window.cancelAnimationFrame(id);
   }, []);
 
   return (
@@ -189,214 +215,198 @@ export function HeroSection() {
       />
       <div className="hero-dot-grid" />
 
-      {showSpline && (
-        <Suspense fallback={null}>
-          <SplineHero />
-        </Suspense>
-      )}
-
-      <HeroNetworkAccents />
-
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1200px] items-center px-4 sm:px-5 md:px-6">
-        <div className="relative w-full pt-[100px] pb-10 sm:pt-[120px]">
-          <div className="relative mx-auto w-full max-w-[760px] text-center">
-          {/* Soft scrim so globe lines don't cut through copy */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[8%] z-0 h-[78%] w-[min(100%,720px)] -translate-x-1/2"
-            style={{
-              background:
-                "radial-gradient(ellipse 58% 60% at 50% 42%, rgba(5,7,15,0.9) 0%, rgba(5,7,15,0.55) 48%, rgba(5,7,15,0) 78%)",
-            }}
-          />
-          <div className="relative z-[1]">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-2 text-[11px] tracking-[0.06em] sm:mb-7 sm:px-5 sm:text-[12px]"
-            style={{
-              background: "rgba(8,14,28,0.85)",
-              borderColor: "rgba(0,180,220,0.28)",
-              color: "#C8D0E0",
-              fontWeight: 500,
-            }}
-          >
-            <span
-              className="inline-block h-2 w-2 shrink-0 rounded-full"
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1200px] flex-col justify-start px-4 pb-10 pt-[124px] sm:px-5 sm:pb-12 sm:pt-[128px] md:px-6 md:pt-[132px] lg:pb-14 lg:pt-[136px]">
+        <div className="hero-split grid w-full grid-cols-1 items-start gap-6 sm:gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.05fr)] md:gap-8 lg:gap-10 xl:gap-12">
+          {/* LEFT — copy + CTAs (transparent column, no backdrop) */}
+          <div className="hero-copy relative z-[3] w-full bg-transparent text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="hero-badge mb-4 inline-flex max-w-full items-center gap-2.5 rounded-full border px-3.5 py-2 text-[11px] tracking-[0.06em] sm:mb-5 sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[12px] md:text-[13px]"
               style={{
-                background: "#00B4FF",
-                boxShadow: "0 0 8px rgba(0,180,255,0.65)",
-              }}
-            />
-            <span className="truncate uppercase">
-              AI Engineering Team · 50+ Projects Delivered
-            </span>
-          </motion.div>
-
-          <h1
-            className="mx-auto w-full max-w-full text-center font-display font-bold"
-            style={{
-              fontSize: "clamp(26px, 7.2vw, 68px)",
-              lineHeight: 1.15,
-              letterSpacing: "-0.035em",
-            }}
-          >
-            <HeadlineWords
-              text="AI Systems That"
-              delay={0.25}
-              className="block whitespace-nowrap text-center"
-              wordStyle={{ color: "#FFFFFF" }}
-            />
-            <span className="block whitespace-nowrap text-center">
-              <HeadlineWords
-                text="Deliver"
-                delay={0.7}
-                wordClassName="hero-heading-gradient"
-              />
-              {"\u00A0"}
-              <HeadlineWords
-                text="Results."
-                delay={0.84}
-                wordStyle={{ color: "#FFFFFF" }}
-              />
-            </span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mx-auto mt-5 px-1 sm:mt-6"
-            style={{
-              fontFamily: "var(--font-body), sans-serif",
-              fontWeight: 400,
-              fontSize: "clamp(15px, 3.6vw, 21px)",
-              lineHeight: 1.7,
-              color: "#B7C0D4",
-              maxWidth: 640,
-              textShadow: "0 1px 18px rgba(5,7,15,0.95), 0 0 2px rgba(5,7,15,0.9)",
-            }}
-          >
-            End-to-end AI software — chatbots, automation, data platforms, and custom systems built by engineers for measurable business outcomes.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.75 }}
-            className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
-          >
-            <Link
-              href="#contact"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-8 py-[15px] text-[15px] font-semibold text-white transition-opacity duration-200 hover:opacity-90 sm:w-auto sm:text-[16px]"
-              style={{
-                background: "linear-gradient(90deg, #00E5FF 0%, #7B61FF 100%)",
-                boxShadow: "0 8px 28px rgba(0,229,255,0.18), 0 4px 18px rgba(123,97,255,0.16)",
+                background: "rgba(8,14,28,0.85)",
+                borderColor: "rgba(34,197,94,0.28)",
+                color: "#C8D0E0",
+                fontWeight: 500,
               }}
             >
-              Start a Project
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden>
-                <path
-                  d="M4.5 11.5 11.5 4.5M6.2 4.5H11.5V9.8"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+              <span
+                className="inline-block h-2 w-2 shrink-0 rounded-full sm:h-2.5 sm:w-2.5"
+                style={{
+                  background: "#22C55E",
+                  boxShadow: "none",
+                }}
+              />
+              <span className="truncate uppercase">
+                AI Engineering Team · 40+ Projects Delivered
+              </span>
+            </motion.div>
+
+            <div className="hero-text-cluster">
+              <h1 className="hero-title font-display font-bold">
+                <HeadlineWords
+                  text="AI Systems That"
+                  delay={0.25}
+                  className="block"
+                  wordStyle={{ color: "#FFFFFF" }}
                 />
-              </svg>
-            </Link>
-            <Link
-              href="#results"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border px-8 py-[15px] text-[15px] font-semibold text-white transition-colors duration-200 hover:border-[rgba(123,97,255,0.55)] hover:bg-[rgba(123,97,255,0.06)] sm:w-auto sm:text-[16px]"
-              style={{
-                borderColor: "rgba(123,97,255,0.35)",
-                background: "transparent",
-              }}
+                <span className="block">
+                  <HeadlineWords
+                    text="Deliver"
+                    delay={0.7}
+                    wordClassName="hero-heading-gradient"
+                  />
+                  {"\u00A0"}
+                  <HeadlineWords
+                    text="Results."
+                    delay={0.84}
+                    wordStyle={{ color: "#FFFFFF" }}
+                  />
+                </span>
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.55 }}
+                className="hero-subcopy mt-4 sm:mt-5"
+              >
+                End-to-end AI software — chatbots, automation, data platforms, and custom systems built by engineers for measurable business outcomes.
+              </motion.p>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.75 }}
+              className="hero-ctas mt-8 flex w-full flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:justify-start sm:gap-4 md:mt-10"
             >
-              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-                <circle cx="11" cy="11" r="10" stroke="#C4B5FF" strokeWidth="1.4" />
-                <path d="M9 7.6v6.8l6-3.4-6-3.4Z" fill="#C4B5FF" />
-              </svg>
-              View Case Studies
-            </Link>
-          </motion.div>
-          </div>
+              <Link
+                href="#contact"
+                onClick={() => trackCtaClick("hero_start_project")}
+                className="hero-cta-primary inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-semibold text-white transition-opacity duration-200 hover:opacity-90 sm:w-auto sm:px-8 sm:py-4 sm:text-[16px] md:px-9 md:py-[17px] md:text-[17px]"
+                style={{
+                  background: "linear-gradient(90deg, #00E5FF 0%, #7B61FF 100%)",
+                  boxShadow: "0 8px 28px rgba(0,229,255,0.18), 0 4px 18px rgba(123,97,255,0.16)",
+                }}
+              >
+                Start a Project
+                <svg className="h-4 w-4 sm:h-[16px] sm:w-[16px]" viewBox="0 0 16 16" fill="none" aria-hidden>
+                  <path
+                    d="M4.5 11.5 11.5 4.5M6.2 4.5H11.5V9.8"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+              <Link
+                href="#results"
+                className="hero-cta-secondary inline-flex w-full items-center justify-center gap-2.5 rounded-xl border px-6 py-3.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.04] sm:w-auto sm:px-8 sm:py-4 sm:text-[16px] md:px-9 md:py-[17px] md:text-[17px]"
+                style={{
+                  borderColor: "rgba(255,255,255,0.28)",
+                  background: "transparent",
+                }}
+              >
+                <svg className="h-[22px] w-[22px] sm:h-6 sm:w-6" viewBox="0 0 22 22" fill="none" aria-hidden>
+                  <circle cx="11" cy="11" r="10" stroke="rgba(255,255,255,0.75)" strokeWidth="1.4" />
+                  <path d="M9 7.6v6.8l6-3.4-6-3.4Z" fill="rgba(255,255,255,0.9)" />
+                </svg>
+                View Case Studies
+              </Link>
+            </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="relative z-[1] mt-10 w-full border-t pb-4 pt-8 sm:mt-12 sm:pt-9"
-            style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
-          >
-            <div className="hero-stats grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-y-6 md:grid-cols-4 md:gap-0">
-              {STATS.map((s, i) => {
-                const isCyan = s.accent === "cyan";
-                const accent = isCyan ? "var(--accent-cyan)" : "var(--accent-violet)";
-                const tint = isCyan ? "rgba(0,229,255,0.08)" : "rgba(123,97,255,0.08)";
-                const ring = isCyan ? "rgba(0,229,255,0.22)" : "rgba(123,97,255,0.22)";
+          {/* RIGHT — animation only (stays in this column, not behind full hero) */}
+          <div className="hero-visual-panel relative z-[1] w-full bg-transparent">
+            {showSpline && (
+              <Suspense fallback={null}>
+                <SplineHero />
+              </Suspense>
+            )}
+            <HeroNetworkAccents />
+          </div>
+        </div>
 
-                return (
+        {/* Stats — glass bar matching reference */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          className="hero-stats-panel relative z-[2] mt-10 w-full sm:mt-11 md:mt-12"
+        >
+          <div className="hero-stats grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-y-6 md:grid-cols-4 md:gap-0">
+            {STATS.map((s, i) => {
+              const isCyan = s.accent === "cyan";
+              const accent = isCyan ? "var(--accent-cyan)" : "var(--accent-violet)";
+              const tint = isCyan ? "rgba(0,229,255,0.08)" : "rgba(123,97,255,0.08)";
+              const ring = isCyan ? "rgba(0,229,255,0.22)" : "rgba(123,97,255,0.22)";
+
+              return (
+                <div
+                  key={s.label}
+                  className="hero-stat flex items-center gap-3.5 px-2 py-1 sm:gap-4 sm:px-3 md:justify-center md:px-4 lg:gap-4 lg:px-5"
+                >
                   <div
-                    key={s.label}
-                    className="hero-stat flex items-center justify-center gap-3.5 px-3 py-1 sm:gap-4 sm:justify-start md:justify-center md:px-4 lg:gap-4 lg:px-6"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full sm:h-14 sm:w-14 md:h-16 md:w-16"
+                    style={{
+                      color: accent,
+                      background: tint,
+                      border: `1px solid ${ring}`,
+                      boxShadow: isCyan
+                        ? "0 0 20px rgba(0,229,255,0.12)"
+                        : "0 0 20px rgba(123,97,255,0.12)",
+                    }}
                   >
+                    <s.Icon />
+                  </div>
+                  <div className="min-w-0 text-left">
                     <div
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full sm:h-16 sm:w-16 md:h-[68px] md:w-[68px]"
+                      className="font-display font-bold tabular-nums"
                       style={{
-                        color: accent,
-                        background: tint,
-                        border: `1px solid ${ring}`,
-                        boxShadow: isCyan
-                          ? "0 0 20px rgba(0,229,255,0.12)"
-                          : "0 0 20px rgba(123,97,255,0.12)",
+                        fontSize: "clamp(24px, 3.2vw, 34px)",
+                        color: "#FFFFFF",
+                        lineHeight: 1.05,
+                        letterSpacing: "-0.02em",
                       }}
                     >
-                      <s.Icon />
+                      <CountUp target={s.target} suffix={s.suffix} delayMs={1000 + i * 120} />
                     </div>
-                    <div className="min-w-0 text-left">
-                      <div
-                        className="font-display font-bold tabular-nums"
-                        style={{
-                          fontSize: "clamp(26px, 3.4vw, 36px)",
-                          color: "#FFFFFF",
-                          lineHeight: 1.05,
-                          letterSpacing: "-0.02em",
-                        }}
-                      >
-                        <CountUp target={s.target} suffix={s.suffix} delayMs={1000 + i * 120} />
-                      </div>
-                      <div
-                        className="mt-1 text-[12px] leading-snug tracking-[0.2px] sm:text-[13px]"
-                        style={{ color: "var(--text-secondary)" }}
-                      >
-                        {s.label}
-                      </div>
+                    <div
+                      className="mt-0.5 text-[12px] leading-snug tracking-[0.2px] sm:text-[13px]"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      {s.label}
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        </div>
-      </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
 
-      <motion.div
-        animate={{ opacity: showScroll ? 1 : 0 }}
-        transition={{ duration: 0.3 }}
-        aria-hidden
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 sm:bottom-8 sm:flex"
-      >
-        <span
-          className="text-[10px] uppercase"
-          style={{ letterSpacing: "2px", color: "var(--text-muted)", fontWeight: 400 }}
+        <motion.div
+          animate={{ opacity: showScroll ? 1 : 0 }}
+          transition={{ duration: 0.3 }}
+          aria-hidden
+          className="relative z-10 mt-3 hidden w-full flex-col items-center gap-1.5 sm:mt-4 md:flex"
         >
-          scroll
-        </span>
-        <div className="scroll-line" />
-      </motion.div>
+          <span
+            className="relative z-[1] px-3 text-[10px] uppercase"
+            style={{
+              letterSpacing: "2px",
+              color: "var(--text-muted)",
+              fontWeight: 400,
+              background: "#05070F",
+            }}
+          >
+            scroll
+          </span>
+          <div className="scroll-line" />
+        </motion.div>
+      </div>
     </section>
   );
 }

@@ -38,7 +38,7 @@
   --text-muted: #4a5568;
   --border-subtle: rgba(255, 255, 255, 0.06);
   --border-default: rgba(255, 255, 255, 0.1);
-  --nav-h: 64px;
+  --nav-h: 80px;
   --content-max: 1200px;
 }
 
@@ -419,6 +419,7 @@ h6 {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: transparent;
 }
 
 /* WebGL canvas rendered by Three.js fills the container */
@@ -428,55 +429,6 @@ h6 {
   width: 100% !important;
   height: 100% !important;
   display: block;
-}
-
-/* Center-weighted scrim: keep copy dark, leave sides open for network motion */
-.hero-scene::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 52% 58% at 50% 42%,
-      rgba(5, 7, 15, 0.94) 0%,
-      rgba(5, 7, 15, 0.7) 42%,
-      rgba(5, 7, 15, 0.2) 70%,
-      rgba(5, 7, 15, 0) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(5, 7, 15, 0.35) 0%,
-      rgba(5, 7, 15, 0.08) 28%,
-      rgba(5, 7, 15, 0.08) 72%,
-      rgba(5, 7, 15, 0.4) 100%
-    );
-}
-
-/* Soft ambient bloom — no hard-edged discs */
-.hero-scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 50% 46% at 78% 38%, rgba(0, 229, 255, 0.08) 0%, rgba(0, 229, 255, 0) 70%),
-    radial-gradient(ellipse 44% 40% at 22% 60%, rgba(123, 97, 255, 0.07) 0%, rgba(123, 97, 255, 0) 72%);
-  mix-blend-mode: screen;
-}
-
-@media (max-width: 767px) {
-  .hero-scene {
-    opacity: 0.42;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-  .hero-scene {
-    opacity: 0.65;
-  }
 }
 
 /* ─────────────────────────────  Hero neon network accents  ───────────────── */
@@ -491,7 +443,144 @@ h6 {
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  overflow: visible;
+}
+
+/* Animation stays in the RIGHT column only — not behind full hero */
+.hero-visual-panel {
+  position: relative;
+  overflow: hidden; /* keep globe inside right column */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  isolation: isolate;
+  min-height: clamp(280px, 70vw, 340px);
+  height: clamp(280px, 70vw, 340px);
+  padding: 1.5rem 1.25rem;
+}
+
+.hero-visual-panel .hero-scene,
+.hero-visual-panel .hero-network-accents {
   overflow: hidden;
+  background: transparent;
+}
+
+.hero-copy {
+  max-width: 40rem;
+  background: transparent;
+  isolation: auto;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.hero-title {
+  font-size: clamp(2.85rem, 9.5vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Shrink-wrap to H1 width, then keep paragraph clearly narrower */
+.hero-text-cluster {
+  display: grid;
+  width: max-content;
+  max-width: 100%;
+  justify-items: start;
+  overflow: visible;
+}
+
+.hero-subcopy {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.9375rem, 3vw, 1.0625rem);
+  line-height: 1.65;
+  color: #b7c0d4;
+  /* Don't expand the cluster — size from H1, then use ~82% of that */
+  width: 0;
+  min-width: 82%;
+  max-width: 82%;
+  white-space: normal;
+}
+
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: clamp(3.6rem, 8vw, 4.5rem);
+  }
+
+  .hero-subcopy {
+    font-size: clamp(1rem, 2.2vw, 1.0625rem);
+  }
+
+  .hero-visual-panel {
+    min-height: clamp(320px, 52vw, 380px);
+    height: clamp(320px, 52vw, 380px);
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-copy {
+    max-width: none;
+    overflow: visible;
+  }
+
+  .hero-text-cluster {
+    /* Let the H1 extend past the copy column toward the animation */
+    max-width: none;
+  }
+
+  .hero-title {
+    font-size: 4.75rem;
+    white-space: nowrap;
+  }
+
+  .hero-subcopy {
+    font-size: 1rem;
+  }
+
+  .hero-visual-panel {
+    /* Broader animation panel with generous inset padding */
+    min-height: 440px;
+    height: 460px;
+    max-height: 480px;
+    align-self: start;
+    padding: 2.5rem 2rem 2.5rem 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: 5.5rem;
+  }
+
+  .hero-subcopy {
+    font-size: 1.0625rem;
+  }
+
+  .hero-visual-panel {
+    min-height: 460px;
+    height: 480px;
+    max-height: 500px;
+    padding: 2.75rem 2.25rem 2.75rem 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-title {
+    font-size: 5rem;
+  }
+
+  .hero-subcopy {
+    font-size: 1.0625rem;
+  }
+
+  .hero-visual-panel {
+    min-height: 480px;
+    height: 500px;
+    max-height: 520px;
+    padding: 3rem 2.5rem 3rem 3.25rem;
+  }
 }
 
 .hero-network-svg {
@@ -499,7 +588,14 @@ h6 {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.9;
+  opacity: 0.75;
+}
+
+.hero-visual-panel .hero-network-svg {
+  opacity: 0.85;
+  /* Match larger globe scale */
+  transform: scale(0.95);
+  transform-origin: center;
 }
 
 .network-orb {
@@ -521,7 +617,7 @@ h6 {
       rgba(123, 97, 255, 0.42) 55%,
       transparent 100%
     );
-    transform: rotate(35deg) translate3d(-30vw, 0, 0);
+    transform: rotate(35deg) translate3d(-40%, 0, 0);
     filter: blur(1px);
     animation: beam-sweep 8s ease-in-out infinite;
     pointer-events: none;
@@ -530,21 +626,21 @@ h6 {
 
   @keyframes beam-sweep {
     0% {
-      transform: rotate(35deg) translate3d(-30vw, 0, 0);
+      transform: rotate(35deg) translate3d(-40%, 0, 0);
       opacity: 0;
     }
     10% {
       opacity: 0.5;
     }
     50% {
-      transform: rotate(35deg) translate3d(130vw, 0, 0);
+      transform: rotate(35deg) translate3d(140%, 0, 0);
       opacity: 0.5;
     }
     60% {
       opacity: 0;
     }
     100% {
-      transform: rotate(35deg) translate3d(130vw, 0, 0);
+      transform: rotate(35deg) translate3d(140%, 0, 0);
       opacity: 0;
     }
   }
@@ -606,41 +702,9 @@ h6 {
   filter: none !important;
 }
 
-.hero-heading-shimmer {
-  background: linear-gradient(
-    110deg,
-    #00e5ff 0%,
-    #7b61ff 35%,
-    #b8f4ff 50%,
-    #7b61ff 65%,
-    #00e5ff 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-heading-shimmer {
-    animation: hero-heading-shimmer 5.5s ease-in-out 1.6s infinite;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-word-mask {
     overflow: visible;
-  }
-}
-
-@keyframes hero-heading-shimmer {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
   }
 }
 
@@ -1207,26 +1271,58 @@ h6 {
 }
 
 /* Hero bottom stats — icon + value rows with dividers */
+.hero-stats-panel {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 14, 26, 0.55);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 22px 18px;
+}
+
+@media (min-width: 640px) {
+  .hero-stats-panel {
+    padding: 28px 24px;
+    border-radius: 26px;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-stats-panel {
+    padding: 32px 28px;
+    border-radius: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-stats-panel {
+    padding: 36px 40px;
+  }
+}
+
 .hero-stats {
   align-items: stretch;
 }
 
 @media (min-width: 768px) {
   .hero-stat:not(:last-child) {
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
   }
 }
 
 @media (min-width: 640px) and (max-width: 767px) {
   .hero-stat:nth-child(odd) {
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
   }
 }
 
 @media (max-width: 639px) {
   .hero-stat:not(:last-child) {
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding-bottom: 12px;
+    padding-bottom: 14px;
     margin-bottom: 2px;
   }
 }
@@ -1432,7 +1528,7 @@ h6 {
 @media (min-width: 1024px) {
   .process-flow {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 22px;
     margin-top: 56px;
     padding-top: 0;
   }
@@ -1441,8 +1537,8 @@ h6 {
     display: block;
     position: absolute;
     top: 44px;
-    left: 10%;
-    right: 10%;
+    left: 8%;
+    right: 8%;
     height: 1px;
     background: rgba(255, 255, 255, 0.08);
     z-index: 0;
@@ -1461,8 +1557,8 @@ h6 {
 
   .process-card {
     z-index: 1;
-    min-height: 184px;
-    padding: 22px 18px 20px;
+    min-height: 200px;
+    padding: 26px 22px 24px;
   }
 
   .process-index {
@@ -1556,15 +1652,6 @@ h6 {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* hide scrollbar utility for testimonials */
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }
 
 * {

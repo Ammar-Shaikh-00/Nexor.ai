@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { AuditSchema, type AuditInput } from "@/lib/validations";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { trackAuditSubmit } from "@/lib/analytics";
 
 type State = "idle" | "loading" | "success" | "error";
 
@@ -32,9 +33,10 @@ export function CtaBannerSection() {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error("Request failed");
+      trackAuditSubmit();
       setState("success");
       reset();
-    } catch (e) {
+    } catch {
       setState("error");
       setErrorMsg(`Something went wrong. Try again or email ${CONTACT_EMAIL}.`);
     }
@@ -169,7 +171,7 @@ export function CtaBannerSection() {
           )}
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-[13px] md:text-[14px]">
-            {["50+ projects", "8 industries", "4 countries"].map((item) => (
+            {["40+ projects", "8+ industries", "4+ countries"].map((item) => (
               <span
                 key={item}
                 className="rounded-full px-3 py-1.5"
