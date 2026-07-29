@@ -259,8 +259,8 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
           <span
             className="mt-6 block w-fit rounded-full px-3 py-1 text-[10px] uppercase"
             style={{
-              background: "rgba(0,229,255,0.08)",
-              border: "1px solid rgba(0,229,255,0.2)",
+              background: "rgba(113,150,155,0.08)",
+              border: "1px solid rgba(113,150,155,0.2)",
               color: "var(--accent-cyan)",
               fontWeight: 600,
               letterSpacing: 2,
@@ -331,7 +331,7 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
                   <Link
                     key={p.slug}
                     href={`/blog/${p.slug}`}
-                    className="rounded-2xl p-5 transition-colors hover:border-[rgba(0,229,255,0.25)]"
+                    className="rounded-2xl p-5 transition-colors hover:border-[rgba(113,150,155,0.25)]"
                     style={{ border: "1px solid rgba(255,255,255,0.06)", background: "var(--bg-elevated)" }}
                   >
                     <p className="text-[12px]" style={{ color: "var(--accent-cyan)" }}>

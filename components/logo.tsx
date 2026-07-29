@@ -17,7 +17,7 @@ const SIZES = {
  * MindVersa mark — core (Mind) + orbit (Versa).
  * Abstract intelligence symbol, not a letter monogram.
  */
-export function LogoMark({ size = 30 }: { size?: number }) {
+function LogoMark({ size = 30 }: { size?: number }) {
   const uid = `mv-${size}`;
 
   return (
@@ -31,11 +31,11 @@ export function LogoMark({ size = 30 }: { size?: number }) {
     >
       <defs>
         <linearGradient id={`${uid}-ring`} x1="8" y1="10" x2="32" y2="30" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#00E5FF" />
-          <stop offset="1" stopColor="#7B61FF" />
+          <stop stopColor="#71969B" />
+          <stop offset="1" stopColor="#9AA3A6" />
         </linearGradient>
         <radialGradient id={`${uid}-core`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 20) scale(5.5)">
-          <stop stopColor="#00E5FF" />
+          <stop stopColor="#71969B" />
           <stop offset="1" stopColor="#5EE7FF" stopOpacity="0.7" />
         </radialGradient>
       </defs>
@@ -72,7 +72,7 @@ export function LogoMark({ size = 30 }: { size?: number }) {
         rx="7.2"
         ry="11.5"
         transform="rotate(-28 20 20)"
-        stroke="rgba(123,97,255,0.45)"
+        stroke="rgba(154,163,166,0.45)"
         strokeWidth="1.25"
         strokeDasharray="2.5 3.5"
         opacity="0.9"
@@ -84,7 +84,7 @@ export function LogoMark({ size = 30 }: { size?: number }) {
 
       {/* Active node on orbit */}
       <circle cx="28.6" cy="14.2" r="2.15" fill="#F0F4FF" />
-      <circle cx="28.6" cy="14.2" r="2.15" stroke="#00E5FF" strokeWidth="1.1" />
+      <circle cx="28.6" cy="14.2" r="2.15" stroke="#71969B" strokeWidth="1.1" />
     </svg>
   );
 }

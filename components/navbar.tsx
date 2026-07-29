@@ -36,12 +36,12 @@ export function Navbar() {
         <div
           className="pointer-events-auto mx-auto grid h-16 w-full max-w-[920px] grid-cols-[1fr_auto] items-center gap-3 rounded-full border px-4 sm:h-[66px] sm:px-5 md:max-w-[960px] md:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-7 xl:px-8"
           style={{
-            background: "rgba(12, 16, 28, 0.45)",
-            borderColor: "rgba(255, 255, 255, 0.14)",
-            backdropFilter: "blur(22px) saturate(180%)",
-            WebkitBackdropFilter: "blur(22px) saturate(180%)",
+            background: "rgba(9, 9, 11, 0.55)",
+            borderColor: "rgba(255, 255, 255, 0.1)",
+            backdropFilter: "blur(20px) saturate(140%)",
+            WebkitBackdropFilter: "blur(20px) saturate(140%)",
             boxShadow:
-              "0 10px 36px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 229, 255, 0.06), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(255,255,255,0.04)",
+              "0 8px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(0, 217, 165,0.08), inset 0 1px 0 rgba(255,255,255,0.08)",
           }}
         >
           {/* Left — logo */}
@@ -68,10 +68,10 @@ export function Navbar() {
             <Link
               href="/#contact"
               onClick={() => trackCtaClick("nav_get_free_audit")}
-              className="hidden items-center rounded-full border px-5 py-2 text-[13px] font-semibold transition-all duration-200 hover:bg-[rgba(0,229,255,0.08)] sm:inline-flex md:px-6 md:py-2.5 md:text-[14px]"
+              className="hidden items-center rounded-full border px-5 py-2 text-[13px] font-semibold transition-all duration-200 hover:bg-[rgba(0,217,165,0.08)] sm:inline-flex md:px-6 md:py-2.5 md:text-[14px]"
               style={{
-                borderColor: "#00E5FF",
-                color: "#00E5FF",
+                borderColor: "#00D9A5",
+                color: "#00D9A5",
                 background: "transparent",
               }}
             >
@@ -141,10 +141,10 @@ export function Navbar() {
                     trackCtaClick("nav_mobile_get_free_audit");
                     setOpen(false);
                   }}
-                  className="inline-flex items-center rounded-full border px-5 py-2.5 text-[15px] font-semibold transition-all duration-200 hover:bg-[rgba(0,229,255,0.08)]"
+                  className="inline-flex items-center rounded-full border px-5 py-2.5 text-[15px] font-semibold transition-all duration-200 hover:bg-[rgba(0,217,165,0.08)]"
                   style={{
-                    borderColor: "#00E5FF",
-                    color: "#00E5FF",
+                    borderColor: "#00D9A5",
+                    color: "#00D9A5",
                     background: "transparent",
                   }}
                 >

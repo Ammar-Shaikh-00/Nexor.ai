@@ -69,17 +69,17 @@ export function CustomCursor() {
       ctx.quadraticCurveTo(chain[1].x, chain[1].y, head.x, head.y);
 
       const gradient = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-      gradient.addColorStop(0, "rgba(0, 229, 255, 0)");
-      gradient.addColorStop(0.3, "rgba(0, 229, 255, 0.06)");
-      gradient.addColorStop(0.65, "rgba(123, 97, 255, 0.24)");
-      gradient.addColorStop(1, "rgba(0, 229, 255, 0.38)");
+      gradient.addColorStop(0, "rgba(113, 150, 155, 0)");
+      gradient.addColorStop(0.3, "rgba(113, 150, 155, 0.06)");
+      gradient.addColorStop(0.65, "rgba(154, 163, 166, 0.24)");
+      gradient.addColorStop(1, "rgba(113, 150, 155, 0.38)");
 
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.strokeStyle = gradient;
       ctx.lineWidth = 5;
       ctx.shadowBlur = 10;
-      ctx.shadowColor = "rgba(0, 229, 255, 0.32)";
+      ctx.shadowColor = "rgba(113, 150, 155, 0.32)";
       ctx.stroke();
 
       ctx.shadowBlur = 0;

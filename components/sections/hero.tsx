@@ -191,7 +191,7 @@ export function HeroSection() {
     <section
       id="hero"
       className="hero-container relative overflow-hidden"
-      style={{ background: "#05070F", minHeight: "100svh" }}
+      style={{ background: "#09090B", minHeight: "100svh" }}
     >
       <div
         className="hero-blob"
@@ -200,7 +200,7 @@ export function HeroSection() {
           height: 620,
           top: "8%",
           left: "55%",
-          background: "radial-gradient(circle, rgba(0,229,255,0.14) 0%, rgba(0,229,255,0) 70%)",
+          background: "radial-gradient(circle, rgba(0, 217, 165,0.14) 0%, rgba(0, 217, 165,0) 70%)",
         }}
       />
       <div
@@ -210,7 +210,7 @@ export function HeroSection() {
           height: 520,
           bottom: "12%",
           right: "4%",
-          background: "radial-gradient(circle, rgba(123,97,255,0.11) 0%, rgba(123,97,255,0) 72%)",
+          background: "radial-gradient(circle, rgba(0, 184, 132,0.11) 0%, rgba(0, 184, 132,0) 72%)",
         }}
       />
       <div className="hero-dot-grid" />
@@ -226,7 +226,7 @@ export function HeroSection() {
               className="hero-badge mb-4 inline-flex max-w-full items-center gap-2.5 rounded-full border px-3.5 py-2 text-[11px] tracking-[0.06em] sm:mb-5 sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[12px] md:text-[13px]"
               style={{
                 background: "rgba(8,14,28,0.85)",
-                borderColor: "rgba(34,197,94,0.28)",
+                borderColor: "rgba(0, 217, 165,0.32)",
                 color: "#C8D0E0",
                 fontWeight: 500,
               }}
@@ -234,7 +234,7 @@ export function HeroSection() {
               <span
                 className="inline-block h-2 w-2 shrink-0 rounded-full sm:h-2.5 sm:w-2.5"
                 style={{
-                  background: "#22C55E",
+                  background: "#1FE08A",
                   boxShadow: "none",
                 }}
               />
@@ -256,6 +256,15 @@ export function HeroSection() {
                     text="Deliver"
                     delay={0.7}
                     wordClassName="hero-heading-gradient"
+                    wordStyle={{
+                      backgroundImage:
+                        "linear-gradient(100deg, #8FF0D0 0%, #00D9A5 28%, #D4AF37 52%, #00D9A5 76%, #12C9A0 100%)",
+                      backgroundSize: "140% 100%",
+                      WebkitBackgroundClip: "text",
+                      backgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      color: "transparent",
+                    }}
                   />
                   {"\u00A0"}
                   <HeadlineWords
@@ -287,8 +296,8 @@ export function HeroSection() {
                 onClick={() => trackCtaClick("hero_start_project")}
                 className="hero-cta-primary inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-semibold text-white transition-opacity duration-200 hover:opacity-90 sm:w-auto sm:px-8 sm:py-4 sm:text-[16px] md:px-9 md:py-[17px] md:text-[17px]"
                 style={{
-                  background: "linear-gradient(90deg, #00E5FF 0%, #7B61FF 100%)",
-                  boxShadow: "0 8px 28px rgba(0,229,255,0.18), 0 4px 18px rgba(123,97,255,0.16)",
+                  background: "linear-gradient(90deg, #5AEFC0 0%, #00D9A5 50%, #00B884 100%)",
+                  boxShadow: "0 8px 28px rgba(0, 217, 165,0.18), 0 4px 18px rgba(0, 184, 132,0.16)",
                 }}
               >
                 Start a Project
@@ -341,8 +350,8 @@ export function HeroSection() {
             {STATS.map((s, i) => {
               const isCyan = s.accent === "cyan";
               const accent = isCyan ? "var(--accent-cyan)" : "var(--accent-violet)";
-              const tint = isCyan ? "rgba(0,229,255,0.08)" : "rgba(123,97,255,0.08)";
-              const ring = isCyan ? "rgba(0,229,255,0.22)" : "rgba(123,97,255,0.22)";
+              const tint = isCyan ? "rgba(0, 217, 165,0.08)" : "rgba(0, 184, 132,0.08)";
+              const ring = isCyan ? "rgba(0, 217, 165,0.22)" : "rgba(0, 184, 132,0.22)";
 
               return (
                 <div
@@ -356,8 +365,8 @@ export function HeroSection() {
                       background: tint,
                       border: `1px solid ${ring}`,
                       boxShadow: isCyan
-                        ? "0 0 20px rgba(0,229,255,0.12)"
-                        : "0 0 20px rgba(123,97,255,0.12)",
+                        ? "0 0 20px rgba(0, 217, 165,0.12)"
+                        : "0 0 20px rgba(0, 184, 132,0.12)",
                     }}
                   >
                     <s.Icon />
@@ -399,7 +408,7 @@ export function HeroSection() {
               letterSpacing: "2px",
               color: "var(--text-muted)",
               fontWeight: 400,
-              background: "#05070F",
+              background: "#09090B",
             }}
           >
             scroll

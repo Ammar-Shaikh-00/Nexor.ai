@@ -20,7 +20,7 @@ const TESTIMONIALS = [
     company: "RheinFreight",
     location: "Germany",
     initials: "AK",
-    accent: "#7B61FF",
+    accent: "#D4A017",
     quote:
       "Empty miles were our quiet cost leak. Their dispatch model trimmed that by roughly 18%. Not flashy, but it shows up clearly in weekly route reports.",
   },
@@ -30,7 +30,7 @@ const TESTIMONIALS = [
     company: "Gulf Process Materials",
     location: "United Arab Emirates",
     initials: "OH",
-    accent: "#10B981",
+    accent: "#00D9A5",
     quote:
       "We weren’t chasing perfect forecasts — we needed fewer stockouts and less excess. Excess inventory came down about 22% over two quarters, which is what we asked for.",
   },
@@ -50,7 +50,7 @@ const TESTIMONIALS = [
     company: "Northline Tools",
     location: "United States",
     initials: "SM",
-    accent: "#7B61FF",
+    accent: "#D4A017",
     quote:
       "Their team connected CRM and order ops without forcing a full replatform. We reclaimed about half a day per coordinator each week — realistic, and it stuck.",
   },

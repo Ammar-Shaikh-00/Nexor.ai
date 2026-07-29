@@ -107,19 +107,19 @@ const SERVICES = [
     title: "ML Model Development",
     description:
       "Custom training, fine-tuning, and deployment of classification, regression, and deep learning models.",
-    roiColor: "#10B981",
+    roiColor: "#00D9A5",
     roiText: "Models tuned to your real business KPIs",
   },
   {
     id: "svc-b",
     delay: 0.05,
-    accent: "#7B61FF",
+    accent: "#D4A017",
     tag: "New ★",
-    tagColor: "#7B61FF",
+    tagColor: "#D4A017",
     title: "RAG-Based AI Systems",
     description:
       "Knowledge-grounded AI with vector search, document Q&A, and enterprise search on your private data.",
-    roiColor: "#7B61FF",
+    roiColor: "#D4A017",
     roiText: "Zero hallucinations on domain knowledge",
   },
   {
@@ -137,13 +137,13 @@ const SERVICES = [
   {
     id: "svc-d",
     delay: 0.15,
-    accent: "#7B61FF",
+    accent: "#D4A017",
     tag: "NLP / LLM",
-    tagColor: "#7B61FF",
+    tagColor: "#D4A017",
     title: "NLP & LLM Integration",
     description:
       "RAG systems, fine-tuned LLMs, semantic search, and custom AI assistants on your data.",
-    roiColor: "#7B61FF",
+    roiColor: "#D4A017",
     roiText: "Custom models on your own data",
   },
   {
@@ -161,13 +161,13 @@ const SERVICES = [
   {
     id: "svc-f",
     delay: 0.25,
-    accent: "#10B981",
+    accent: "#00D9A5",
     tag: "Data Layer",
-    tagColor: "#10B981",
+    tagColor: "#00D9A5",
     title: "Data Engineering & ETL",
     description:
       "Robust data pipelines, dataset transformation, and scalable warehouse architecture.",
-    roiColor: "#10B981",
+    roiColor: "#00D9A5",
     roiText: "10M+ data points processed daily",
   },
   {
@@ -185,13 +185,13 @@ const SERVICES = [
   {
     id: "svc-h",
     delay: 0.35,
-    accent: "#10B981",
+    accent: "#00D9A5",
     tag: "New ★",
-    tagColor: "#10B981",
+    tagColor: "#00D9A5",
     title: "MLOps & Production Deployment",
     description:
       "CI/CD for ML models, containerized serving, monitoring, drift detection, and auto-retraining.",
-    roiColor: "#10B981",
+    roiColor: "#00D9A5",
     roiText: "Zero-downtime model updates",
   },
   {
@@ -209,13 +209,13 @@ const SERVICES = [
   {
     id: "svc-j",
     delay: 0.45,
-    accent: "#10B981",
+    accent: "#00D9A5",
     tag: "Full Stack",
-    tagColor: "#10B981",
+    tagColor: "#00D9A5",
     title: "Full-Stack AI Software",
     description:
       "Production AI software with FastAPI backends, React frontends, dashboards, and REST APIs.",
-    roiColor: "#10B981",
+    roiColor: "#00D9A5",
     roiText: "Production systems shipped fast",
   },
 ] as const;

@@ -59,8 +59,8 @@ export default function BlogIndex() {
               <span
                 className="self-start rounded-full px-3 py-1 text-[10px] uppercase"
                 style={{
-                  background: "rgba(0,229,255,0.08)",
-                  border: "1px solid rgba(0,229,255,0.2)",
+                  background: "rgba(113,150,155,0.08)",
+                  border: "1px solid rgba(113,150,155,0.2)",
                   color: "var(--accent-cyan)",
                   fontWeight: 600,
                   letterSpacing: 2,

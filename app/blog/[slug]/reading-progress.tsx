@@ -32,7 +32,7 @@ export function ReadingProgress() {
         left: 0,
         height: 2,
         width: `${pct}%`,
-        background: "linear-gradient(90deg,#00E5FF,#7B61FF)",
+        background: "linear-gradient(90deg,#71969B,#9AA3A6)",
         zIndex: 60,
         transition: "width 80ms linear",
       }}

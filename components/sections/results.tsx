@@ -15,7 +15,7 @@ const CASES = [
     contact: "Mark Davies, Operations Lead",
   },
   {
-    accent: "#7B61FF",
+    accent: "#D4A017",
     industry: "Industrial Logistics · Germany",
     headline: "Route planning reduced empty miles by ~18%",
     tech: "Optimization · Python · REST APIs",
@@ -25,7 +25,7 @@ const CASES = [
     contact: "Anna Keller, Logistics Manager",
   },
   {
-    accent: "#10B981",
+    accent: "#00D9A5",
     industry: "Process Manufacturing · UAE",
     headline: "Demand planning trimmed excess stock by ~22%",
     tech: "Time Series · Prophet · Dashboards",

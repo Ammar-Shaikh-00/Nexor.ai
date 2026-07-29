@@ -6,7 +6,7 @@ declare global {
 }
 
 /** Fire a GA4 event when gtag is available (no-op in SSR / missing GA). */
-export function trackEvent(
+function trackEvent(
   name: string,
   params?: Record<string, string | number | boolean | undefined>,
 ) {

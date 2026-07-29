@@ -1,4 +1,4 @@
-export type FaqItem = { q: string; a: string };
+type FaqItem = { q: string; a: string };
 
 export const FAQ_ITEMS: FaqItem[] = [
   {

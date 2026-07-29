@@ -5,8 +5,11 @@ import * as THREE from "three";
 
 /* ─── constants ──────────────────────────────────────────────────────────── */
 const PARTICLE_COUNT = 1800;
-const ACCENT_CYAN = new THREE.Color(0x00e5ff);
-const ACCENT_VIOLET = new THREE.Color(0x7b61ff);
+const ACCENT_EMERALD = new THREE.Color(0x00d9a5);
+const ACCENT_GOLD = new THREE.Color(0xd4a017);
+const ACCENT_AMBER = new THREE.Color(0xf59e0b);
+const ACCENT_CHAMPAGNE = new THREE.Color(0xf0d78c);
+const PALETTE = [ACCENT_GOLD, ACCENT_AMBER, ACCENT_CHAMPAGNE, ACCENT_EMERALD];
 const BG_COLOR = new THREE.Color(0x05070f);
 
 function getSceneLayout(width: number) {
@@ -55,8 +58,9 @@ function makeParticles() {
     positions[i * 3 + 1] = r * Math.sin(theta) * Math.sin(phi);
     positions[i * 3 + 2] = r * Math.cos(theta);
 
-    const t = Math.random();
-    const c = ACCENT_CYAN.clone().lerp(ACCENT_VIOLET, t);
+    const a = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    const b = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    const c = a.clone().lerp(b, Math.random());
     colors[i * 3 + 0] = c.r;
     colors[i * 3 + 1] = c.g;
     colors[i * 3 + 2] = c.b;
@@ -191,12 +195,18 @@ export default function SplineHero() {
 
     /* ambient light */
     scene.add(new THREE.AmbientLight(0xffffff, 0.1));
-    const pLight = new THREE.PointLight(ACCENT_CYAN, 4.5, 18);
+    const pLight = new THREE.PointLight(ACCENT_GOLD, 5.2, 18);
     pLight.position.set(2, 2, 3);
     scene.add(pLight);
-    const pLight2 = new THREE.PointLight(ACCENT_VIOLET, 3.5, 18);
+    const pLight2 = new THREE.PointLight(ACCENT_EMERALD, 4.2, 20);
     pLight2.position.set(-2, -1.5, 2);
     scene.add(pLight2);
+    const pLight3 = new THREE.PointLight(ACCENT_AMBER, 3.6, 16);
+    pLight3.position.set(0, 2.5, -1);
+    scene.add(pLight3);
+    const pLight4 = new THREE.PointLight(ACCENT_CHAMPAGNE, 2.4, 14);
+    pLight4.position.set(-1.5, 1.2, 2.5);
+    scene.add(pLight4);
 
     /* core group */
     const coreGroup = new THREE.Group();
@@ -206,8 +216,8 @@ export default function SplineHero() {
     const sphereGeo = new THREE.SphereGeometry(0.62, 64, 64);
     const sphereMat = new THREE.MeshStandardMaterial({
       color: 0x0a0e20,
-      emissive: new THREE.Color(0x00e5ff),
-      emissiveIntensity: 0.18,
+      emissive: ACCENT_GOLD.clone(),
+      emissiveIntensity: 0.2,
       roughness: 0.35,
       metalness: 0.9,
     });
@@ -215,26 +225,28 @@ export default function SplineHero() {
     coreGroup.add(sphereMesh);
 
     /* layered wireframe icosahedra */
-    const ico1 = makeWireIco(0.86, 1, ACCENT_CYAN, 0.16);
-    const ico2 = makeWireIco(1.1, 2, ACCENT_VIOLET, 0.1);
-    const ico3 = makeWireIco(1.36, 3, ACCENT_CYAN, 0.05);
+    const ico1 = makeWireIco(0.86, 1, ACCENT_GOLD, 0.2);
+    const ico2 = makeWireIco(1.1, 2, ACCENT_EMERALD, 0.14);
+    const ico3 = makeWireIco(1.36, 3, ACCENT_AMBER, 0.08);
     coreGroup.add(ico1, ico2, ico3);
 
     /* orbit rings */
-    const ring1 = makeTorus(1.9, 0.0045, ACCENT_CYAN, 0.58, Math.PI / 2, 0);
-    const ring2 = makeTorus(2.38, 0.004, ACCENT_VIOLET, 0.48, Math.PI / 2.6, Math.PI / 5);
-    const ring3 = makeTorus(2.92, 0.0035, ACCENT_CYAN, 0.32, Math.PI / 1.6, Math.PI / 3);
+    const ring1 = makeTorus(1.9, 0.0045, ACCENT_GOLD, 0.62, Math.PI / 2, 0);
+    const ring2 = makeTorus(2.38, 0.004, ACCENT_EMERALD, 0.52, Math.PI / 2.6, Math.PI / 5);
+    const ring3 = makeTorus(2.92, 0.0035, ACCENT_AMBER, 0.4, Math.PI / 1.6, Math.PI / 3);
     coreGroup.add(ring1, ring2, ring3);
 
     /* orbiting satellite orbs — soft glowing sprites (not flat mesh discs) */
     type Sat = { sprite: THREE.Sprite; speed: number; phase: number; tilt: number; dist: number };
     const sats: Sat[] = [];
-    const orbTexCyan = makeOrbTexture(0x00e5ff);
-    const orbTexViolet = makeOrbTexture(0x7b61ff);
+    const orbTexGold = makeOrbTexture(0xd4a017);
+    const orbTexEmerald = makeOrbTexture(0x00d9a5);
+    const orbTexAmber = makeOrbTexture(0xf59e0b);
+    const orbTexChampagne = makeOrbTexture(0xf0d78c);
+    const orbTexes = [orbTexGold, orbTexEmerald, orbTexAmber, orbTexChampagne, orbTexGold, orbTexEmerald];
     [0.0055, 0.0038, 0.0072, 0.0048, 0.0031, 0.0062].forEach((speed, i) => {
-      const isViolet = i % 2 === 1;
       const mat = new THREE.SpriteMaterial({
-        map: isViolet ? orbTexViolet : orbTexCyan,
+        map: orbTexes[i % orbTexes.length],
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
@@ -253,7 +265,7 @@ export default function SplineHero() {
     const latGeo = new THREE.IcosahedronGeometry(1.24, 2);
     const positions = latGeo.getAttribute("position");
     const vCount = positions.count;
-    const lineMat = new THREE.LineBasicMaterial({ color: ACCENT_CYAN, transparent: true, opacity: 0.18 });
+    const lineMat = new THREE.LineBasicMaterial({ color: ACCENT_GOLD, transparent: true, opacity: 0.2 });
     for (let i = 0; i < vCount; i += 3) {
       const g = new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(positions.getX(i), positions.getY(i), positions.getZ(i)),
@@ -280,7 +292,7 @@ export default function SplineHero() {
 
     /* scene-level decorative ring (large, flat) */
     const bigRingGeo = new THREE.RingGeometry(4.2, 4.24, 200);
-    const bigRingMat = new THREE.MeshBasicMaterial({ color: ACCENT_CYAN, transparent: true, opacity: 0.06, side: THREE.DoubleSide });
+    const bigRingMat = new THREE.MeshBasicMaterial({ color: ACCENT_GOLD, transparent: true, opacity: 0.07, side: THREE.DoubleSide });
     const bigRingMesh = new THREE.Mesh(bigRingGeo, bigRingMat);
     bigRingMesh.rotation.x = Math.PI / 2.4;
     scene.add(bigRingMesh);
@@ -359,8 +371,10 @@ export default function SplineHero() {
         s.sprite.scale.set(b * pulse, b * pulse, 1);
       });
 
-      /* pulsing emissive on core sphere */
-      sphereMat.emissiveIntensity = 0.14 + Math.sin(t * 0.025) * 0.07;
+      /* pulsing emissive on core sphere — shift gold ↔ amber */
+      const pulse = 0.5 + 0.5 * Math.sin(t * 0.025);
+      sphereMat.emissive.copy(ACCENT_GOLD).lerp(ACCENT_AMBER, pulse * 0.55);
+      sphereMat.emissiveIntensity = 0.16 + Math.sin(t * 0.025) * 0.08;
 
       /* particle gentle drift */
       particleMesh.rotation.y += 0.00028;
@@ -374,6 +388,10 @@ export default function SplineHero() {
       pLight.position.y = 2 + mouse.y * 1.2;
       pLight2.position.x = -2 + mouse.x * 1.0;
       pLight2.position.y = -1.5 + mouse.y * 0.8;
+      pLight3.position.x = mouse.x * 0.8;
+      pLight3.position.y = 2.5 + mouse.y * 0.6;
+      pLight4.position.x = -1.5 + mouse.x * 0.6;
+      pLight4.position.y = 1.2 + mouse.y * 0.5;
 
       renderer.render(scene, camera);
     };
@@ -385,8 +403,10 @@ export default function SplineHero() {
       window.removeEventListener("pointermove", onPointerMove);
       renderer.dispose();
       dotTexture.dispose();
-      orbTexCyan.dispose();
-      orbTexViolet.dispose();
+      orbTexGold.dispose();
+      orbTexEmerald.dispose();
+      orbTexAmber.dispose();
+      orbTexChampagne.dispose();
       if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
     };
   }, []);
