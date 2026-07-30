@@ -70,20 +70,20 @@ export function CustomCursor() {
 
       const gradient = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
       gradient.addColorStop(0, "rgba(113, 150, 155, 0)");
-      gradient.addColorStop(0.3, "rgba(113, 150, 155, 0.06)");
-      gradient.addColorStop(0.65, "rgba(154, 163, 166, 0.24)");
-      gradient.addColorStop(1, "rgba(113, 150, 155, 0.38)");
+      gradient.addColorStop(0.3, "rgba(113, 150, 155, 0.12)");
+      gradient.addColorStop(0.65, "rgba(154, 163, 166, 0.36)");
+      gradient.addColorStop(1, "rgba(180, 190, 195, 0.55)");
 
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.strokeStyle = gradient;
-      ctx.lineWidth = 5;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = "rgba(113, 150, 155, 0.32)";
+      ctx.lineWidth = 2.25;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = "rgba(113, 150, 155, 0.4)";
       ctx.stroke();
 
       ctx.shadowBlur = 0;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1;
       ctx.strokeStyle = gradient;
       ctx.stroke();
     };

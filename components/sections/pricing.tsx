@@ -126,7 +126,7 @@ function PricingToggle({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) 
               {active && (
                 <motion.span
                   layoutId="pricing-toggle-pill"
-                  className="absolute inset-0 rounded-full border border-[rgba(0, 217, 165,0.28)] bg-[rgba(0, 217, 165,0.08)]"
+                  className="absolute inset-0 rounded-full border border-[rgba(5, 150, 105,0.28)] bg-[rgba(5, 150, 105,0.08)]"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -143,7 +143,7 @@ function PricingCard({ plan, mode, index }: { plan: Plan; mode: Mode; index: num
   const content = (
     <>
       {plan.featured && (
-        <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#00D9A5] to-[#00B884] px-4 py-1 text-[10px] font-bold uppercase tracking-[1.5px] text-[#09090B]">
+        <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#059669] to-[#047857] px-4 py-1 text-[10px] font-bold uppercase tracking-[1.5px] text-[#09090B]">
           Most Popular
         </span>
       )}
@@ -213,7 +213,7 @@ function PricingCard({ plan, mode, index }: { plan: Plan; mode: Mode; index: num
       className="relative flex h-full flex-col"
     >
       {plan.featured ? (
-        <div className="flex h-full flex-col rounded-2xl bg-gradient-to-br from-[#5AEFC0] via-[#00D9A5] to-[#00B884] p-px shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <div className="flex h-full flex-col rounded-2xl bg-gradient-to-br from-[#10B981] via-[#059669] to-[#047857] p-px shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
           <div className="relative flex h-full flex-col rounded-[15px] bg-gradient-to-b from-[#15171c] to-[#111114] px-7 py-8 md:px-8 md:py-9">
             {content}
           </div>

@@ -30,7 +30,7 @@ const TESTIMONIALS = [
     company: "Gulf Process Materials",
     location: "United Arab Emirates",
     initials: "OH",
-    accent: "#00D9A5",
+    accent: "#059669",
     quote:
       "We weren’t chasing perfect forecasts — we needed fewer stockouts and less excess. Excess inventory came down about 22% over two quarters, which is what we asked for.",
   },

@@ -32,7 +32,7 @@ export function FaqSection() {
                 key={item.q}
                 className="overflow-hidden rounded-xl transition-colors duration-200"
                 style={{
-                  border: `1px solid ${isOpen ? "rgba(0, 217, 165,0.2)" : "rgba(255,255,255,0.06)"}`,
+                  border: `1px solid ${isOpen ? "rgba(5, 150, 105,0.2)" : "rgba(255,255,255,0.06)"}`,
                   background: isOpen ? "var(--bg-elevated)" : "transparent",
                 }}
               >

@@ -41,7 +41,7 @@ export function Navbar() {
             backdropFilter: "blur(20px) saturate(140%)",
             WebkitBackdropFilter: "blur(20px) saturate(140%)",
             boxShadow:
-              "0 8px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(0, 217, 165,0.08), inset 0 1px 0 rgba(255,255,255,0.08)",
+              "0 8px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(5, 150, 105,0.08), inset 0 1px 0 rgba(255,255,255,0.08)",
           }}
         >
           {/* Left — logo */}
@@ -68,11 +68,13 @@ export function Navbar() {
             <Link
               href="/#contact"
               onClick={() => trackCtaClick("nav_get_free_audit")}
-              className="hidden items-center rounded-full border px-5 py-2 text-[13px] font-semibold transition-all duration-200 hover:bg-[rgba(0,217,165,0.08)] sm:inline-flex md:px-6 md:py-2.5 md:text-[14px]"
+              className="nav-audit-btn hidden items-center rounded-full border px-5 py-2 text-[13px] font-semibold transition-all duration-200 sm:inline-flex md:px-6 md:py-2.5 md:text-[14px]"
               style={{
-                borderColor: "#00D9A5",
-                color: "#00D9A5",
-                background: "transparent",
+                borderColor: "rgba(52, 211, 153, 0.55)",
+                color: "#34D399",
+                background: "rgba(5, 150, 105, 0.06)",
+                boxShadow:
+                  "0 0 0 1px rgba(16, 185, 129, 0.12), 0 0 14px rgba(16, 185, 129, 0.22), inset 0 0 12px rgba(16, 185, 129, 0.06)",
               }}
             >
               Get Free Audit
@@ -141,11 +143,13 @@ export function Navbar() {
                     trackCtaClick("nav_mobile_get_free_audit");
                     setOpen(false);
                   }}
-                  className="inline-flex items-center rounded-full border px-5 py-2.5 text-[15px] font-semibold transition-all duration-200 hover:bg-[rgba(0,217,165,0.08)]"
+                  className="nav-audit-btn inline-flex items-center rounded-full border px-5 py-2.5 text-[15px] font-semibold transition-all duration-200"
                   style={{
-                    borderColor: "#00D9A5",
-                    color: "#00D9A5",
-                    background: "transparent",
+                    borderColor: "rgba(52, 211, 153, 0.55)",
+                    color: "#34D399",
+                    background: "rgba(5, 150, 105, 0.06)",
+                    boxShadow:
+                      "0 0 0 1px rgba(16, 185, 129, 0.12), 0 0 14px rgba(16, 185, 129, 0.22), inset 0 0 12px rgba(16, 185, 129, 0.06)",
                   }}
                 >
                   Get Free Audit

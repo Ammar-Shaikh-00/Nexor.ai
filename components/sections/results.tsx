@@ -25,7 +25,7 @@ const CASES = [
     contact: "Anna Keller, Logistics Manager",
   },
   {
-    accent: "#00D9A5",
+    accent: "#059669",
     industry: "Process Manufacturing · UAE",
     headline: "Demand planning trimmed excess stock by ~22%",
     tech: "Time Series · Prophet · Dashboards",

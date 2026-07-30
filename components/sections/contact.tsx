@@ -162,7 +162,7 @@ export function ContactSection() {
                     <span
                       className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
                       style={{
-                        background: "rgba(0, 217, 165,0.1)",
+                        background: "rgba(5, 150, 105,0.1)",
                         color: "var(--accent-cyan)",
                       }}
                     >
@@ -185,13 +185,14 @@ export function ContactSection() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={s.label}
-                  className="rounded-full px-3.5 py-2 text-[12px] underline-offset-2 transition-all duration-200 hover:opacity-80 hover:underline"
+                  className="social-pill rounded-full px-3.5 py-2 text-[12px] font-semibold transition-all duration-200"
                   style={{
-                    background: "rgba(0, 217, 165,0.08)",
-                    border: "1px solid rgba(0, 217, 165,0.45)",
-                    color: "#00D9A5",
-                    fontWeight: 600,
+                    background: "rgba(5, 150, 105, 0.06)",
+                    border: "1px solid rgba(52, 211, 153, 0.45)",
+                    color: "#FFFFFF",
                     cursor: "pointer",
+                    boxShadow:
+                      "0 0 0 1px rgba(16, 185, 129, 0.1), 0 0 10px rgba(16, 185, 129, 0.12)",
                   }}
                 >
                   {s.label}

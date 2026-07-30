@@ -47,12 +47,12 @@ export function CtaBannerSection() {
       <div
         aria-hidden
         className="cta-blob"
-        style={{ width: 600, height: 600, top: "-10%", left: "-10%", background: "rgba(0, 217, 165,0.06)" }}
+        style={{ width: 600, height: 600, top: "-10%", left: "-10%", background: "rgba(5, 150, 105,0.06)" }}
       />
       <div
         aria-hidden
         className="cta-blob"
-        style={{ width: 500, height: 500, bottom: "-15%", right: "-10%", background: "rgba(0, 184, 132,0.05)", animationDelay: "4s" }}
+        style={{ width: 500, height: 500, bottom: "-15%", right: "-10%", background: "rgba(4, 120, 87,0.05)", animationDelay: "4s" }}
       />
       <div
         aria-hidden
@@ -126,8 +126,8 @@ export function CtaBannerSection() {
               animate={{ opacity: 1, scale: 1 }}
               className="mx-auto mt-8 max-w-[560px] rounded-xl px-5 py-4 text-[15px] text-center"
               style={{
-                background: "rgba(0, 217, 165,0.08)",
-                border: "1px solid rgba(0, 217, 165,0.3)",
+                background: "rgba(5, 150, 105,0.08)",
+                border: "1px solid rgba(5, 150, 105,0.3)",
                 color: "var(--accent-green)",
                 fontWeight: 500,
               }}

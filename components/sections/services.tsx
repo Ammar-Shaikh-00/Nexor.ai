@@ -107,7 +107,7 @@ const SERVICES = [
     title: "ML Model Development",
     description:
       "Custom training, fine-tuning, and deployment of classification, regression, and deep learning models.",
-    roiColor: "#00D9A5",
+    roiColor: "#059669",
     roiText: "Models tuned to your real business KPIs",
   },
   {
@@ -161,13 +161,13 @@ const SERVICES = [
   {
     id: "svc-f",
     delay: 0.25,
-    accent: "#00D9A5",
+    accent: "#059669",
     tag: "Data Layer",
-    tagColor: "#00D9A5",
+    tagColor: "#059669",
     title: "Data Engineering & ETL",
     description:
       "Robust data pipelines, dataset transformation, and scalable warehouse architecture.",
-    roiColor: "#00D9A5",
+    roiColor: "#059669",
     roiText: "10M+ data points processed daily",
   },
   {
@@ -185,13 +185,13 @@ const SERVICES = [
   {
     id: "svc-h",
     delay: 0.35,
-    accent: "#00D9A5",
+    accent: "#059669",
     tag: "New ★",
-    tagColor: "#00D9A5",
+    tagColor: "#059669",
     title: "MLOps & Production Deployment",
     description:
       "CI/CD for ML models, containerized serving, monitoring, drift detection, and auto-retraining.",
-    roiColor: "#00D9A5",
+    roiColor: "#059669",
     roiText: "Zero-downtime model updates",
   },
   {
@@ -209,13 +209,13 @@ const SERVICES = [
   {
     id: "svc-j",
     delay: 0.45,
-    accent: "#00D9A5",
+    accent: "#059669",
     tag: "Full Stack",
-    tagColor: "#00D9A5",
+    tagColor: "#059669",
     title: "Full-Stack AI Software",
     description:
       "Production AI software with FastAPI backends, React frontends, dashboards, and REST APIs.",
-    roiColor: "#00D9A5",
+    roiColor: "#059669",
     roiText: "Production systems shipped fast",
   },
 ] as const;
