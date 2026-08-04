@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { CONTACT_EMAIL, CONTACT_MAILTO, SOCIAL_LINKS } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  CONTACT_MAILTO,
+  CONTACT_PHONE,
+  CONTACT_TEL,
+  SOCIAL_LINKS,
+} from "@/lib/site";
 
 const COL_COMPANY = [
-  { href: "/#services", label: "Services" },
+  { href: "/#process", label: "Process" },
+  { href: "/#results", label: "Results" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 const COL_SERVICES = [
@@ -87,21 +93,30 @@ export function Footer() {
             <p className="mt-4 text-[15px] leading-[1.7]" style={{ color: "var(--text-secondary)" }}>
               End-to-end AI software — chatbots, automation, data platforms, and custom systems for growing businesses.
             </p>
-            <a
-              href={CONTACT_MAILTO}
-              className="mt-5 inline-block text-[15px] font-medium transition-opacity duration-150 hover:opacity-80"
-              style={{ color: "var(--accent-cyan)" }}
-            >
-              {CONTACT_EMAIL}
-            </a>
+            <div className="mt-5 flex flex-col gap-1.5">
+              <a
+                href={CONTACT_MAILTO}
+                className="inline-block text-[15px] font-medium transition-opacity duration-150 hover:opacity-80"
+                style={{ color: "var(--accent-cyan)" }}
+              >
+                {CONTACT_EMAIL}
+              </a>
+              <a
+                href={`tel:${CONTACT_TEL}`}
+                className="inline-block text-[15px] font-medium transition-opacity duration-150 hover:opacity-80"
+                style={{ color: "var(--accent-cyan)" }}
+              >
+                {CONTACT_PHONE}
+              </a>
+            </div>
             <p className="mt-2 text-[13px]" style={{ color: "var(--text-secondary)" }}>
               US · UK · EU · AUS · Middle East
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 sm:gap-x-6 lg:gap-x-10">
-            <FooterColumn title="Company" items={COL_COMPANY} />
             <FooterColumn title="Services" items={COL_SERVICES} />
+            <FooterColumn title="Company" items={COL_COMPANY} />
             <FooterColumn title="Connect" items={COL_CONNECT} />
             <FooterColumn title="Legal" items={COL_LEGAL} />
           </div>

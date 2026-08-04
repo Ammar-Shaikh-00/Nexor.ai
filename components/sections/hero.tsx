@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { HeroNetworkAccents } from "@/components/hero-network-accents";
 import { trackCtaClick } from "@/lib/analytics";
@@ -215,15 +215,15 @@ export function HeroSection() {
       />
       <div className="hero-dot-grid" />
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1200px] flex-col justify-start px-4 pb-10 pt-[124px] sm:px-5 sm:pb-12 sm:pt-[128px] md:px-6 md:pt-[132px] lg:pb-14 lg:pt-[136px]">
-        <div className="hero-split grid w-full grid-cols-1 items-start gap-6 sm:gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.05fr)] md:gap-8 lg:gap-10 xl:gap-12">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[var(--content-max)] flex-col justify-start px-4 pb-10 pt-[124px] sm:px-5 sm:pb-12 sm:pt-[128px] md:px-7 md:pt-[132px] lg:px-9 lg:pb-14 lg:pt-[136px] xl:px-10">
+        <div className="hero-split grid w-full grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] md:gap-4 lg:gap-6 xl:gap-8">
           {/* LEFT — copy + CTAs (transparent column, no backdrop) */}
           <div className="hero-copy relative z-[3] w-full bg-transparent text-left">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="hero-badge mb-4 inline-flex max-w-full items-center gap-2.5 rounded-full border px-3.5 py-2 text-[11px] tracking-[0.06em] sm:mb-5 sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[12px] md:text-[13px]"
+              className="hero-badge mb-4 inline-flex max-w-full items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] tracking-[0.06em] sm:mb-5 sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[12px] md:text-[12px]"
               style={{
                 background: "rgba(8,14,28,0.85)",
                 borderColor: "rgba(5, 150, 105,0.32)",
@@ -232,7 +232,7 @@ export function HeroSection() {
               }}
             >
               <span
-                className="inline-block h-2 w-2 shrink-0 rounded-full sm:h-2.5 sm:w-2.5"
+                className="inline-block h-2 w-2 shrink-0 rounded-full"
                 style={{
                   background: "#16A34A",
                   boxShadow: "none",
@@ -333,11 +333,7 @@ export function HeroSection() {
 
           {/* RIGHT — animation only (stays in this column, not behind full hero) */}
           <div className="hero-visual-panel relative z-[1] w-full bg-transparent">
-            {showSpline && (
-              <Suspense fallback={null}>
-                <SplineHero />
-              </Suspense>
-            )}
+            {showSpline && <SplineHero />}
             <HeroNetworkAccents />
           </div>
         </div>

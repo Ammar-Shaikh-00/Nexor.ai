@@ -13,14 +13,17 @@ const PALETTE = [ACCENT_GOLD, ACCENT_AMBER, ACCENT_CHAMPAGNE, ACCENT_EMERALD];
 const BG_COLOR = new THREE.Color(0x05070f);
 
 function getSceneLayout(width: number) {
-  // Slightly larger globe so it reads wider in the panel
+  // Larger globe that fills the panel instead of sitting in a tight square
   if (width < 768) {
-    return { camZ: 6.5, scale: 1.05, groupX: 0, groupY: 0, fov: 48, particleSize: 0.044 };
+    return { camZ: 5.6, scale: 1.32, groupX: 0, groupY: 0, fov: 50, particleSize: 0.05 };
   }
   if (width < 1024) {
-    return { camZ: 5.9, scale: 1.18, groupX: 0, groupY: 0, fov: 47, particleSize: 0.05 };
+    return { camZ: 4.9, scale: 1.48, groupX: 0, groupY: 0, fov: 48, particleSize: 0.056 };
   }
-  return { camZ: 5.5, scale: 1.28, groupX: 0, groupY: 0, fov: 45, particleSize: 0.056 };
+  if (width < 1280) {
+    return { camZ: 4.5, scale: 1.62, groupX: 0, groupY: 0, fov: 47, particleSize: 0.062 };
+  }
+  return { camZ: 4.2, scale: 1.72, groupX: 0, groupY: 0, fov: 46, particleSize: 0.066 };
 }
 
 function applySceneLayout(

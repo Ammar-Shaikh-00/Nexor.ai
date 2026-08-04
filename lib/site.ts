@@ -3,9 +3,17 @@ export const BRAND_NAME = "MindVersa";
 export const BRAND_DOMAIN = "mindversa.dev";
 
 export const CONTACT_EMAIL =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "versamind003@gmail.com";
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@mindversa.dev";
 
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
+
+/** Display format for UI */
+export const CONTACT_PHONE =
+  process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+92 330 8422583";
+
+/** E.164 for tel: links */
+export const CONTACT_TEL =
+  process.env.NEXT_PUBLIC_CONTACT_TEL ?? "+923308422583";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? `https://${BRAND_DOMAIN}`;

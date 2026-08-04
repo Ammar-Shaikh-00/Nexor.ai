@@ -12,7 +12,6 @@ const LINKS = [
   { href: "/#results", label: "Results" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -34,7 +33,7 @@ export function Navbar() {
         className="pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-2.5 sm:px-4 sm:pt-3 md:px-6"
       >
         <div
-          className="pointer-events-auto mx-auto grid h-16 w-full max-w-[920px] grid-cols-[1fr_auto] items-center gap-3 rounded-full border px-4 sm:h-[66px] sm:px-5 md:max-w-[960px] md:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-7 xl:px-8"
+          className="nav-pill pointer-events-auto mx-auto grid h-16 grid-cols-[1fr_auto] items-center gap-3 rounded-full border px-4 sm:h-[66px] sm:px-5 md:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-7 xl:px-8"
           style={{
             background: "rgba(9, 9, 11, 0.55)",
             borderColor: "rgba(255, 255, 255, 0.1)",
