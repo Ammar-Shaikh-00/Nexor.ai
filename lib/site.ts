@@ -1,6 +1,6 @@
-/** Public site config — set in .env.local */
+/** Public site config — prefer www as the single canonical host */
 export const BRAND_NAME = "MindVersa";
-export const BRAND_DOMAIN = "mindversa.dev";
+export const BRAND_DOMAIN = "www.mindversa.dev";
 
 export const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@mindversa.dev";
@@ -15,8 +15,23 @@ export const CONTACT_PHONE =
 export const CONTACT_TEL =
   process.env.NEXT_PUBLIC_CONTACT_TEL ?? "+923308422583";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? `https://${BRAND_DOMAIN}`;
+/** Always normalize to https://www.mindversa.dev (no trailing slash) */
+function normalizeSiteUrl(raw: string) {
+  try {
+    const url = new URL(raw.trim());
+    const host = url.hostname.replace(/^www\./, "");
+    if (host === "mindversa.dev") {
+      return "https://www.mindversa.dev";
+    }
+    return `${url.protocol}//${url.host}`.replace(/\/$/, "");
+  } catch {
+    return "https://www.mindversa.dev";
+  }
+}
+
+export const SITE_URL = normalizeSiteUrl(
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mindversa.dev",
+);
 
 export const SOCIAL_LINKS = [
   {

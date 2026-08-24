@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   keywords: PRIMARY_KEYWORDS,
   authors: [{ name: BRAND_NAME, url: SITE_URL }],
   creator: BRAND_NAME,
-  alternates: { canonical: SITE_URL },
+  // Per-page canonicals only — do not force homepage canonical site-wide
   openGraph: {
     type: "website",
     locale: "en_US",
